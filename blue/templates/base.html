@@ -1,0 +1,271 @@
+
+<!-- 静的ファイルのURLを生成するstaticタグをロードする-->
+{% load static %}
+<!doctype html>
+<!-- 言語指定をenからjaに変更-->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author"
+          content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
+    <meta name="generator" content="Hugo 0.84.0">
+    <!-- ヘッダー情報のタイトルを個別に設定できるようにする-->
+    <title>{% block title %}{% endblock %}</title>
+    
+    <!-- staticでfavicon.icoのURLを生成する -->
+    <link rel="icon" type="image/x-icon" href={% static 'assets/favicon.ico' %} />
+    
+    <!-- Bootstrap core CSS -->
+    <!-- Bootstrap core CSSを読み込むコードをBootstrapからコピー-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+          crossorigin="anonymous">
+
+    <style>
+      .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+      }
+
+      @media (min-width: 768px) {
+        .bd-placeholder-img-lg {
+          font-size: 3.5rem;
+        }
+      }
+       /* =============================
+        ---- 全体テーマカラー ----
+     ============================= */
+
+  :root {
+      --main-color: #007bff;      /* メインカラー（青） */
+      --main-hover: #0056b3;      /* ホバー時 */
+      --text-color: #333;
+      --bg-light: #f8f9fa;
+      --footer-bg: #f1f1f1;
+  }
+
+/* =============================
+       テーマカラー（濃い森林）
+   ============================= */
+
+:root {
+    --main-color: #2E7D32;      /* 濃い深緑 */
+    --main-hover: #1B5E20;      /* さらに濃い緑 */
+    --accent-color: #388E3C;
+    --bg-light: #F1FFF1;
+    --text-color: #2C2C2C;
+    --footer-bg: #E8F5E9;
+}
+
+/* 深いフォレストグリーンで統一 */
+.intro-text-forest {
+    color: #1B5E20 !important;   /* 説明文の濃い緑 */
+    font-weight: 600;            /* 少し強調 */
+    font-size: 1.15rem;
+}
+
+/* タイトル（h1）を大きく濃く */
+.title-forest {
+    font-size: 2.6rem !important;  /* より大きく */
+    color: #0D3B17 !important;     /* さらに深い緑 */
+    font-weight: 700 !important;
+}
+
+
+</style>
+
+  </head>
+  
+  <body>
+<style>
+/* ページ全体背景 */
+body {
+    background: var(--bg-light);
+    color: var(--text-color);
+}
+
+/* ナビバー */
+.navbar-dark.bg-dark {
+    background-color: var(--main-color) !important;
+}
+.navbar-dark .navbar-brand,
+.navbar-dark .navbar-nav .nav-link,
+.navbar-dark .navbar-toggler-icon {
+    color: #fff !important;
+}
+
+/* リンク */
+a {
+    color: var(--main-color);
+}
+a:hover {
+    color: var(--main-hover);
+}
+
+/* ボタン */
+.btn-primary {
+    background: var(--main-color);
+    border-color: var(--main-color);
+}
+.btn-primary:hover {
+    background: var(--main-hover);
+    border-color: var(--main-hover);
+}
+
+/* ページネーション */
+.bluenation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    list-style: none;
+    margin-top: 20px;
+}
+.bluenation .page-link {
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #fff;
+    color: var(--main-color);
+}
+.bluenation .page-link:hover {
+    background: #e9ecef;
+}
+.bluenation .active .page-link {
+    background: var(--main-color);
+    color: white;
+    border-color: var(--main-color);
+}
+
+/* フッター */
+footer {
+    background: var(--footer-bg);
+}
+footer a {
+    color: var(--main-color);
+}
+footer a:hover {
+    color: var(--main-hover);
+}
+
+/* =============================
+       トップページの説明文色
+   ============================= */
+
+.intro-text {
+    color: #1B5E20 !important;        /* 濃い緑（確実に反映） */
+    font-weight: 600;                 /* 少し太くして読みやすく */
+    font-size: 1.15rem;               /* 少し大きめ */
+}
+</style>
+
+    <!-- ページのヘッダー-->
+    <header>
+      <!-- ナビゲーションバーのヘッダー-->
+      <div class="collapse bg-dark" id="navbarHeader">
+        <div class="container">
+          <div class="row">
+            <div class="col-sm-8 col-md-7 py-4">
+              <!-- ヘッダーのタイトルと本文-->
+              <h4 class="text-white">//一度は行きたい！！//　日本観光スポット特集！！！</h4>
+              <p class="text-muted">
+                誰でも参加できる写真投稿サイトです。<br>
+                自分で撮影した観光名所・おすすめスポットを皆さんと共有していきましょう！<br>
+                写真なら何でもオッケー！<br>
+                コメントも付けてくださると幸いです！！<br>
+              </p>
+            </div>
+            <div class="col-sm-4 offset-md-1 py-4">
+              <h4 class="text-white">Contact</h4>
+              <ul class="list-unstyled">
+                <!-- ナビゲーションメニュー-->
+                {% if user.is_authenticated %}
+                <!-- ログイン中のメニュー-->
+                <li><a href="{% url 'blue:mypage' %}"
+                       class="text-white">マイページ</a></li>
+                <li><a href="{% url 'accounts:logout' %}"
+                       class="text-white">ログアウト</a></li>
+                <li><a href="{% url 'password_reset' %}"
+                       class="text-white">パスワードのリセット</a></li>
+                <li><a href="mailto:admin@example.com"
+                       class="text-white">Email me</a></li>
+                {% else %}
+                <!-- ログイン状態ではない場合のメニュー-->
+                <li><a href="{% url 'accounts:signup' %}"
+                       class="text-white">サインアップ</a></li>
+                <li><a href="{% url 'accounts:login' %}"
+                       class="text-white">ログイン</a></li>
+                <li><a href="mailto:admin@example.com"
+                       class="text-white">Email me</a></li>
+                {% endif %}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ナビゲーションバー-->
+      <div class="navbar navbar-dark bg-dark shadow-sm">
+        <div class="container">
+          <!-- トップページへのリンク-->
+          <a href="{% url 'blue:index' %}"
+             class="navbar-brand d-flex align-items-center">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="20" height="20" fill="none"
+                 stroke="currentColor"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 stroke-width="2"
+                 aria-hidden="true"
+                 class="me-2"
+                 viewBox="0 0 24 24">
+                 <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                 <circle cx="12" cy="13" r="4"/></svg>
+            <!-- リンクテキスト-->
+            <strong> Guide to Tourist Spots</strong>
+          </a>
+          <!-- トグルボタン-->
+          <button class="navbar-toggler"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#navbarHeader"
+                  aria-controls="navbarHeader"
+                  aria-expanded="false"
+                  aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    
+    <!-- メインコンテンツ-->
+    <main>
+      <!-- <main>タグの要素をすべて削除して以下に書き換え-->
+      <!-- メインコンテンツの本体部分は各ページのテンプレートで埋め込む-->
+      {% block contents %}{% endblock %}
+    </main>
+    
+    <!-- フッター -->
+    <footer class="text-muted py-5">
+      <div class="container">
+        <p class="float-end mb-1">
+          <a href="{% url 'blue:index' %}">トップをへ戻る</a>
+        </p>
+        <!-- フッターのテキストを任意のものに書き換え-->
+        <p class="mb-1">
+          Photo Gallery is &copy; Bootstrap, but please post a lot!</p>
+      </div>
+    </footer>
+    
+    <!-- BootstrapからJavaScriptを読み込むコードをコピーして貼り付け-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+            crossorigin="anonymous"></script>      
+  </body>
+</html>

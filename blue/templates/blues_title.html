@@ -1,0 +1,30 @@
+
+<!-- タイトルとナビゲーションボタン -->
+<section class="py-4 text-center container">
+  <div class="row justify-content-center py-lg-5">
+    <div class="col-lg-8 col-md-10">
+
+      <!-- タイトル -->
+      <h1 class="fw-bold title-forest mb-3">/Guide to Tourist Spots/</h1>
+
+      <!-- 説明文 -->
+      <p class="lead intro-text-forest mb-4">
+        観光スポットの写真を通して、その土地の魅力に思いを馳せましょう。<br>
+        あなたのおすすめや旅先での感動を、写真とコメントでぜひ共有してください！<br>
+        素敵な投稿をお待ちしています！
+      </p>
+
+      <!-- ナビゲーションボタン -->
+      <div class="d-flex justify-content-center gap-3">
+        {% if user.is_authenticated %}
+          <a href="{% url 'blue:post' %}" class="btn btn-primary btn-lg">投稿する</a>
+          <a href="{% url 'accounts:logout' %}" class="btn btn-secondary btn-lg">ログアウト</a>
+        {% else %}
+          <a href="{% url 'accounts:signup' %}" class="btn btn-primary btn-lg">今すぐサインアップ</a>
+          <a href="{% url 'accounts:login' %}" class="btn btn-secondary btn-lg">登録済みの方はログイン</a>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+</section>
